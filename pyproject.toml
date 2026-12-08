@@ -1,0 +1,17 @@
+[project]
+name = "payment-system-alesya"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "lesik248", email = "alesya.yarmosh24@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+payment-system-alesya = "payment_system_alesya:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
