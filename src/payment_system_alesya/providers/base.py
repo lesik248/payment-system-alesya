@@ -1,15 +1,10 @@
 from abc import ABC, abstractmethod
 from .models import PaymentInfo, RefundInfo
 
-
 class PaymentProvider(ABC):
     @abstractmethod
     def charge(self, user_id: str, amount_cents: int) -> PaymentInfo:
         """Charge the user and return the provider's transaction ID."""
-    
-    @abstractmethod
-    def process_charge(self, payment_id: int) -> PaymentInfo:
-        """Process the charge."""
         
     @abstractmethod
     def get_payment(self, payment_id: int) -> PaymentInfo:
