@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 from enum import StrEnum
 
-
 class PaymentStatus(StrEnum):
     REQUIRES_ACTION = "requires_action"
     SUCCEEDED = "succeeded"
