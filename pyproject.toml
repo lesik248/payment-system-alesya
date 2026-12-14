@@ -7,7 +7,9 @@ authors = [
     { name = "lesik248", email = "alesya.yarmosh24@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "python-dotenv>=1.2.4",
+]
 
 [project.scripts]
 payment-system-alesya = "payment_system_alesya:main"

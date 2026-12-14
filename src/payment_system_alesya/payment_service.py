@@ -15,19 +15,10 @@ class PaymentService:
         self.__pricing_logic = pricing_logic
         self.__notifier = notifier
 
-    @property
-    def item_repository(self) -> PricingStrategy:
-        return self.__item_repository
-    
-    @property
-    def provider(self) -> PaymentProvider:
-        return self.__payment_provider
-
-    @property
-    def pricing_logic(self) -> PricingStrategy:
-        return self.__pricing_logic
-    
-    @property
-    def notifier(self) -> Notifier:
-        return self.__notifier
+    def process_payment(self, user_id: str, item_id: str):
+        item = self.__item_repository.get_item(item_id)
+        amount_cents = self.__pricing_logic.calculate(
+            item['price']
+        )
+        self.__payment_provider.charge(user_id, amount_cents)
 

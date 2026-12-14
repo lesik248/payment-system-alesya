@@ -14,14 +14,14 @@ class PaymentProvider(ABC):
     def list_payments(self) -> list[PaymentInfo]:
         """List all payments."""
     
-    @abstractmethod
-    def refund(self, payment_id: int) -> RefundInfo:
-        """Refund user's charge by payment id."""
+    # @abstractmethod
+    # def refund(self, payment_id: int) -> RefundInfo:
+    #     """Refund user's charge by payment id."""
     
-    @abstractmethod
-    def get_refund(self, refund_id: int) -> RefundInfo:
-        """Get refund status by refund id."""
+    # @abstractmethod
+    # def get_refund(self, refund_id: int) -> RefundInfo:
+    #     """Get refund status by refund id."""
     
-    @abstractmethod
-    def list_refunds(self) -> list[RefundInfo]:
-        """List all refunds."""
+    # @abstractmethod
+    # def list_refunds(self) -> list[RefundInfo]:
+    #     """List all refunds."""
