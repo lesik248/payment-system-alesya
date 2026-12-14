@@ -4,4 +4,3 @@ from dataclasses import dataclass
 class Item:
     name: str
     init_price: int
-    
