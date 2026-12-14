@@ -1,4 +1,4 @@
-from .base import PaymentProvider
+from .payment_provider import PaymentProvider
 from .models import PaymentInfo, RefundInfo
 from ..mock_apis import paypal_api
 
