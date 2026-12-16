@@ -1,3 +1,5 @@
+import asyncio
+
 from .listener import Listener
 
 class EmailAlertsListener(Listener):
@@ -5,5 +7,6 @@ class EmailAlertsListener(Listener):
         self.email = email
         self.message = message
 
-    def update(self, data):
+    async def update(self, data):
+        await asyncio.sleep(1)
         print(f"Message: {self.message} {str(data)} sent to {self.email}")
