@@ -16,7 +16,7 @@ class Notifier:
         try:
             str(data)
         except:
-            raise ValueError("data must be convertable to str")
+            raise ValueError("Data must be convertable to str")
         
         await asyncio.gather(
             *(listener.update(data) for listener in self.__listeners)

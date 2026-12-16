@@ -1,6 +1,8 @@
 import argparse
 import asyncio
 import sys
+import logging
+from rich.logging import RichHandler
 
 from payment_system_alesya.config import load_config
 from payment_system_alesya.factories import create_payment_service
@@ -21,6 +23,13 @@ async def run():
     await service.process_payment("007", "1")
 
 def main():
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(message)s",
+        handlers=[
+            RichHandler(rich_tracebacks=True),
+        ],
+    )
     try:
         asyncio.run(run())  # launch main event loop
     except Exception as error:

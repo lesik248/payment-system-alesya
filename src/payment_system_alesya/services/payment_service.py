@@ -1,8 +1,12 @@
+import logging 
+
 from payment_system_alesya.providers import PaymentProvider
 from payment_system_alesya.pricing import PricingStrategy
 from payment_system_alesya.notifier import Notifier
 from payment_system_alesya.providers.payment_provider import PaymentProviderError
 from payment_system_alesya.repositories.item_repository import ItemRepository
+
+logger = logging.getLogger(__name__)
 
 class PaymentServiceError(Exception):
     pass
@@ -24,6 +28,12 @@ class PaymentService:
         try:
             item = self.__item_repository.get_item(item_id)
         except Exception as error:
+            logger.error(
+            "Item not found | user_id=%s item_id=%s error=%s",
+                user_id,
+                item_id,
+                error,
+            )   
             raise PaymentServiceError(f"Item repo access error: {error}") from error
         
         amount_cents = self.__pricing_logic.calculate(
@@ -34,9 +44,26 @@ class PaymentService:
                 user_id, amount_cents
             )
         except PaymentProviderError as error:
+            logger.error(
+                "Payment processing failed | user_id=%s item_id=%s "
+                "amount_cents=%s error=%s",
+                user_id,
+                item_id,
+                amount_cents,
+                error,
+            )
             raise PaymentServiceError(f"Payment processing failed: {error}") from error
-        
-        await self.__notifier.notify_subscribers(
-            payment_info
-        )
+        else:
+            logger.info(
+                "Payment successful | user_id=%s item_id=%s "
+                "amount_cents=%s payment_id=%s",
+                user_id,
+                item_id,
+                amount_cents,
+                payment_info.payment_id,
+            )
+        try:
+            await self.__notifier.notify_subscribers(payment_info)
+        except Exception:
+            logger.exception("Failed to notify subscribers")
 
