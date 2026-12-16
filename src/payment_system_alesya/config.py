@@ -16,13 +16,13 @@ class Config:
     log_file: str | None = None
 
 
-def load_config() -> Config:
-    load_dotenv()
+def load_config(env_file: str = ".env") -> Config:
+    load_dotenv(env_file)
 
     return Config(
         payment_provider=os.environ["PAYMENT_PROVIDER"],
-        tax_percent=int(os.getenv("TAX_PERCENT", "20")),
-        discount_percent=int(os.getenv("DISCOUNT_PERCENT", "5")),
+        tax_percent=int(os.getenv("TAX_PERCENT") or 0),
+        discount_percent=int(os.getenv("DISCOUNT_PERCENT") or 0),
         paypal_base_api_url=os.getenv(
             "PAYPAL_BASE_API_URL", "https://api-m.sandbox.paypal.com/"
         ),

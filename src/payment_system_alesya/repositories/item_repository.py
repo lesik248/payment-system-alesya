@@ -1,5 +1,13 @@
 import json
+from dataclasses import dataclass
 from pathlib import Path
+
+
+@dataclass
+class Item:
+    name: str
+    init_price: int
+
 
 class ItemRepository:
     items = {}
@@ -8,7 +16,7 @@ class ItemRepository:
         if items_path:
             path = Path(items_path)
         else:
-            path = Path(__file__).resolve().parents[2] / "data" / "items.json"
+            path = Path(__file__).resolve().parents[3] / "data" / "items.json"
         try:
             with path.open(encoding="utf-8") as fin:
                 self.items = json.load(fin)
