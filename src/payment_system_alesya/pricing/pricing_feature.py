@@ -1,6 +1,8 @@
-from abc import ABC, abstractmethod
+from .pricing_strategy import PricingStrategy
 
-class PricingFeature(ABC):
-    @abstractmethod
-    def apply(self, amount_cents: int) -> int:
-        """Apply this pricing feature to the current amount."""
+class PricingFeature(PricingStrategy):
+    def __init__(self, wrapped: PricingStrategy):
+        self._wrapped = wrapped
+        
+    def calculate(self, amount_cents: int) -> int:
+        return self._wrapped.calculate(amount_cents)

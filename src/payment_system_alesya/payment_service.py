@@ -18,7 +18,11 @@ class PaymentService:
     def process_payment(self, user_id: str, item_id: str):
         item = self.__item_repository.get_item(item_id)
         amount_cents = self.__pricing_logic.calculate(
-            item['price']
+            item['price_cents']
         )
-        self.__payment_provider.charge(user_id, amount_cents)
+        payment_info = self.__payment_provider.charge(
+            user_id, amount_cents)
+        self.__notifier.notify_subscribers(
+            payment_info
+        )
 

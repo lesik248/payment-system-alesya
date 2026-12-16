@@ -9,20 +9,8 @@ class PaymentStatus(StrEnum):
     
 @dataclass
 class PaymentInfo:
-    payment_id: int
-    user_id: int
+    payment_id: str
+    user_id: str
     amount_cents: int
     currency: str
     status: PaymentStatus
-
-class RefundStatus(StrEnum):
-    REQUIRES_ACTION = "requires_action"
-    SUCCEEDED = "succeeded"
-    FAILED = "failed"
-    CANCELED = "canceled"
-    
-@dataclass
-class RefundInfo:
-    refund_id: int
-    payment: PaymentInfo
-    status: RefundStatus
