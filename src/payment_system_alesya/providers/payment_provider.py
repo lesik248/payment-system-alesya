@@ -1,6 +1,10 @@
 from abc import ABC, abstractmethod
 from .models import PaymentInfo
 
+
+class PaymentProviderError(Exception):
+    pass
+
 class PaymentProvider(ABC):
     
     @staticmethod
@@ -9,11 +13,11 @@ class PaymentProvider(ABC):
         """Charge the user and return the provider's transaction ID."""
         
     @abstractmethod
-    def charge(self, user_id: str, amount_cents: int) -> PaymentInfo:
+    async def charge(self, user_id: str, amount_cents: int) -> PaymentInfo:
         """Charge the user and return the provider's transaction ID."""
         
     @abstractmethod
-    def get_payment(self, payment_id: str) -> PaymentInfo:
+    async def get_payment(self, payment_id: str) -> PaymentInfo:
         """Get payment status by payment id."""
     
     @abstractmethod

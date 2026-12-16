@@ -8,9 +8,12 @@ from .pricing_factory import create_pricing_strategy
 
 
 def create_payment_service(config: Config) -> PaymentService:
-    return PaymentService(
-        item_repository=create_item_repository(config),
-        payment_provider=create_payment_provider(config),
-        pricing_logic=create_pricing_strategy(config),
-        notifier=create_notifier(config),
-    )
+    try:
+        return PaymentService(
+            item_repository=create_item_repository(config),
+            payment_provider=create_payment_provider(config),
+            pricing_logic=create_pricing_strategy(config),
+            notifier=create_notifier(config),
+        )
+    except Exception as error:
+        raise Exception(f"Error at service factory: {error}")

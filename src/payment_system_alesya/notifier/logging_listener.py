@@ -5,6 +5,6 @@ class LoggingListener(Listener):
         self.filename = filename
         self.message = message
 
-    def update(self, data):
+    async def update(self, data):
         with open(self.filename, mode="a", encoding="utf-8") as log:
             log.write(f"{self.message} {data}\n")

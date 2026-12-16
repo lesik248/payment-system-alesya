@@ -1,23 +1,51 @@
+import asyncio
 from uuid import uuid4
 
-payments: list = []        
+from pydantic import ValidationError
 
-def get(base_url: str, endpoint_str: str, args: dict) -> dict:
+from .paypal_schemas import CreatePaymentRequest, GetPaymentRequest
+
+
+class APIError(Exception):
+    def __init__(self, status_code: int, message: str):
+        self.status_code = status_code
+        self.message = message
+        super().__init__(f"{status_code}: {message}")
+
+
+payments: list[dict] = []
+
+
+async def get(base_url: str, endpoint_str: str, args: dict) -> dict:
+    await asyncio.sleep(1)
+
+    try:
+        request = GetPaymentRequest.model_validate(args)
+    except ValidationError as error:
+        raise APIError(422, str(error)) from error
+
     for payment in payments:
-        if payment['id'] == args['payment_id']:
+        if payment["id"] == request.payment_id:
             return payment
-    raise KeyError("404 payment not found")
+    raise APIError(404, "Payment Not Found")
 
-def post(base_url: str, endpoint_str: str, args: dict) -> dict:
+
+async def post(base_url: str, endpoint_str: str, args: dict) -> dict:
+    await asyncio.sleep(1)
+
+    try:
+        request = CreatePaymentRequest.model_validate(args)
+    except ValidationError as error:
+        raise APIError(422, str(error)) from error
+
     payment = {
-            "id": str(uuid4()),
-            "status": "COMPLETED",
-            "payer_id": f"{args["user_id"]}",
-            "amount": {
-                "currency_code": "USD",
-                "value": f"{args["amount_cents"]}",
-            }
+        "id": str(uuid4()),
+        "status": "COMPLETED",
+        "payer_id": request.user_id,
+        "amount": {
+            "currency_code": "USD",
+            "value": str(request.amount_cents),
+        },
     }
     payments.append(payment)
-    
     return payment

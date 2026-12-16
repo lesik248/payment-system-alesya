@@ -1,11 +1,16 @@
 from payment_system_alesya.providers import PaymentProvider
 from payment_system_alesya.pricing import PricingStrategy
 from payment_system_alesya.notifier import Notifier
+from payment_system_alesya.providers.payment_provider import PaymentProviderError
+from payment_system_alesya.repositories.item_repository import ItemRepository
+
+class PaymentServiceError(Exception):
+    pass
 
 class PaymentService:
     def __init__(
         self,
-        item_repository,
+        item_repository: ItemRepository,
         payment_provider: PaymentProvider,
         pricing_logic: PricingStrategy,
         notifier: Notifier,
@@ -15,14 +20,23 @@ class PaymentService:
         self.__pricing_logic = pricing_logic
         self.__notifier = notifier
 
-    def process_payment(self, user_id: str, item_id: str):
-        item = self.__item_repository.get_item(item_id)
+    async def process_payment(self, user_id: str, item_id: str):
+        try:
+            item = self.__item_repository.get_item(item_id)
+        except Exception as error:
+            raise PaymentServiceError(f"Item repo access error: {error}") from error
+        
         amount_cents = self.__pricing_logic.calculate(
-            item['price_cents']
+            item.price_cents
         )
-        payment_info = self.__payment_provider.charge(
-            user_id, amount_cents)
-        self.__notifier.notify_subscribers(
+        try:
+            payment_info = await self.__payment_provider.charge(
+                user_id, amount_cents
+            )
+        except PaymentProviderError as error:
+            raise PaymentServiceError(f"Payment processing failed: {error}") from error
+        
+        await self.__notifier.notify_subscribers(
             payment_info
         )
 
