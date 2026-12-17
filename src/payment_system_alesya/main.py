@@ -7,6 +7,13 @@ from rich.logging import RichHandler
 from payment_system_alesya.config import load_config
 from payment_system_alesya.factories import create_payment_service
 
+DEMO_PAYMENTS = (
+    ("007", "1"),
+    ("008", "2"),
+    ("009", "3"),
+)
+
+
 async def run():
     try:
         parser = argparse.ArgumentParser()
@@ -20,7 +27,13 @@ async def run():
     config = load_config(args.env_file)
     service = create_payment_service(config)
     
-    await service.process_payment("007", "1")
+    await asyncio.gather(
+    *(
+        service.process_payment(user_id, item_id)
+        for user_id, item_id in DEMO_PAYMENTS
+    )
+)
+
 
 def main():
     logging.basicConfig(

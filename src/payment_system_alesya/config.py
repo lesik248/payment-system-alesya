@@ -27,7 +27,7 @@ def load_config(env_file: str = ".env") -> Config:
             "PAYPAL_BASE_API_URL", "https://api-m.sandbox.paypal.com/"
         ),
         items_path=os.getenv("ITEMS_PATH") or
-        "/Users/alesy/payment-system-alesya/data/items.json",
+        "data/items.json",
         notification_email=os.getenv("NOTIFICATION_EMAIL", Config.notification_email),
         notification_message=os.getenv("NOTIFICATION_MESSAGE", Config.notification_message),
         log_file=os.getenv("LOG_FILE") or None,
